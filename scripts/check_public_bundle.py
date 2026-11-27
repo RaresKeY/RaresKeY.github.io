@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 MAX_BUNDLE_BYTES = 10 * 1024 * 1024
 CANONICAL_URL = "https://rareskey.web.app/"
+DEVLOG_FRAME_URL = "https://rareskey.github.io/devlog/#updates"
 PUBLIC_EMAILS = {"smallloopworks@proton.me"}
 
 EXPECTED_FILES = {
@@ -150,6 +151,8 @@ def validate_html(path: Path) -> list[str]:
     parser.feed(path.read_text(encoding="utf-8"))
     failures: list[str] = []
     for tag, reference in parser.external_runtime_assets:
+        if path.name == "index.html" and tag == "iframe" and reference == DEVLOG_FRAME_URL:
+            continue
         parsed = urlparse(reference)
         if (
             path.name == "games.html"
@@ -253,7 +256,7 @@ def main() -> int:
     print(f"- Files: {len(actual_files)}")
     print(f"- Size: {bundle_size} bytes")
     print("- Symlinks: 0")
-    print("- External runtime assets: only allowlisted itch.io listings on games.html")
+    print("- External runtime assets: allowlisted devlog and itch.io frames")
     print("- Local references: resolved")
     print("- Credential and private-context signatures: 0")
     print(f"- Canonical URL: {CANONICAL_URL}")

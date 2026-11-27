@@ -2162,6 +2162,7 @@ kbd {
   .site-header,
   .hero-visual,
   .focus-summary,
+  .devlog-showcase,
   .work-controls,
   .method-section,
   .site-footer,
@@ -2217,6 +2218,52 @@ kbd {
   .focus-summary > div + div { padding-top: 1.25rem; border-top: 1px solid var(--line); }
   .hero { padding-top: 3rem; }
   .hero-visual { min-height: 24rem; }
+}
+
+.devlog-showcase {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.devlog-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.devlog-heading h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+
+.devlog-heading .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  min-height: 2.75rem;
+  white-space: nowrap;
+}
+
+.devlog-frame {
+  display: block;
+  width: 100%;
+  height: clamp(24rem, 64svh, 40rem);
+  border: 1px solid var(--line-strong);
+  background: var(--paper-strong);
+}
+
+@media (max-width: calc(322px + 1.25rem)) {
+  .devlog-frame {
+    /* The embedded devlog needs 320px of content width. */
+    width: calc(100% + 1.25rem);
+    margin-inline: -0.625rem;
+    border-inline: 0;
+  }
 }
 
 .certificate-showcase {

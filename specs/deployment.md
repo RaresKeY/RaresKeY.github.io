@@ -38,7 +38,7 @@ or manual dispatch.
 - The bundle checker enforces an exact file allowlist, no symlinks, a 10 MiB
   size ceiling, resolved local HTML references, known credential and
   private-context signatures, the canonical URL, and the intentionally public
-  contact address. Only eleven exact HTTPS itch.io project-widget iframe paths
-  may load externally on `games.html`; all other external runtime assets are
-  rejected. The browser player loads one of ten exact HTTPS itch.io upload
-  routes only after an explicit cover click, and unloads it on close.
+  contact address. The checker allows the exact Small Loop Works devlog iframe
+  URL on `index.html` and eleven exact HTTPS itch.io project-widget iframe
+  paths on `games.html`. The browser player loads one of ten exact HTTPS itch.io
+  upload routes only after an explicit cover click, and unloads it on close.
